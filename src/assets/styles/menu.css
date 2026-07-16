@@ -1,0 +1,154 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:monospace;
+}
+
+/* ========================= */
+/* MENU */
+/* ========================= */
+
+.menu{
+
+    position:absolute;
+    inset:0;
+    width:1366px;
+    height:768px;
+
+    overflow:hidden;
+}
+
+/* ========================= */
+/* FUNDO */
+/* ========================= */
+
+.background{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:1;
+}
+
+.dark-overlay {
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  z-index: 2;
+}
+
+.menu-contrast {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 780px;
+  height: 100%;
+  background: linear-gradient(to right, #000 0%, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.2) 75%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ========================= */
+/* LOGO */
+/* ========================= */
+
+.logo{
+    position:absolute;
+    top:90px;
+    left:80px;
+    width:300px;
+    z-index:3;
+    image-rendering:pixelated;
+}
+
+/* ========================= */
+/* CONTAINER DOS BOTÕES */
+/* ========================= */
+
+.menu-container{
+    position:absolute;
+    left:95px;
+    top:250px;
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+/* ========================= */
+/* BOTÕES */
+/* ========================= */
+
+.menu-button{
+    width:160px;
+    padding:5px 10px;
+    border:none;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:bold;
+    text-align:center;
+    color:white;
+    background:rgba(0,0,0,0.75);
+    text-transform:uppercase;
+    transition:0.15s;
+}
+
+/* ========================= */
+/* BOTÃO SELECIONADO */
+/* ========================= */
+
+.menu-button.selected{
+
+    background:rgb(179, 177, 177);
+
+    color:black;
+
+    transform:translateX(10px);
+}
+
+/* ========================= */
+/* HOVER */
+/* ========================= */
+
+.menu-button:hover{
+
+    background:white;
+
+    color:black;
+
+    transform:translateX(10px);
+}
+
+.footer-text {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #aaa;
+  font-size: 18px;
+  font-family: monospace;
+  z-index: 3;
+  padding: 0 20px;
+  box-sizing: border-box;
+  pointer-events: none;
+}

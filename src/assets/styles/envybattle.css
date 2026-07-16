@@ -1,0 +1,503 @@
+  .envybattle {
+    position: absolute;
+    inset: 0;
+    width: 1366px;
+    height: 768px;
+    overflow: hidden;
+    font-family: 'Press Start 2P', monospace;
+  }
+
+  .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .envybattle .char {
+    position: absolute;
+    bottom: 266px;
+    width: 103px;
+    height: 143px;
+    background-size: contain;
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+  }
+
+  .envybattle .char.envy {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 174px;
+    z-index: 1;
+  }
+
+  .envybattle .char.edward {
+    left: 10%;
+    bottom: 267px;
+    width: 134px;
+    height: 174px;
+    z-index: 1;
+  }
+
+  /* ─── Caixa de diálogo (reutilizada da Fase 1) ─── */
+  .dialogue-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 20px 40px 40px;
+    box-sizing: border-box;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85) 30%);
+  }
+
+  .dialogue-box {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(0, 0, 0, 0.92);
+    border: 3px solid #555;
+    padding: 28px 32px;
+  }
+
+  .dialogue-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #fff;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+
+  .dialogue-cursor {
+    display: inline-block;
+    animation: blink 0.8s infinite;
+    margin-left: 4px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+
+  .dialogue-hint {
+    color: #666;
+    font-size: 12px;
+    margin-top: 14px;
+    text-align: right;
+    letter-spacing: 1px;
+  }
+
+  /* ─── Escolhas iniciais (pré-batalha) — ancoradas abaixo da Envy ─── */
+  .choices {
+    position: absolute;
+    top: 515px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: max-content;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .choice-btn {
+    background-color: #1a1a1a;
+    color: #fff;
+    border: 3px solid #888;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    padding: 12px 24px;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+  }
+
+  .choice-btn:hover {
+    border-color: #ff0;
+  }
+
+  /* ═══════════════════════════════════════════════
+    LAYOUT DA BATALHA
+    ═══════════════════════════════════════════════ */
+
+  .battle-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 38px;
+    pointer-events: none;
+  }
+
+  .battle-scene > * {
+    pointer-events: auto;
+  }
+
+/* ─── Retrato central ─── */
+.battle-portrait {
+  width: 140px;
+  height: 180px;
+  image-rendering: pixelated;
+  margin-bottom: 16px;
+}
+
+.portrait-battle {
+  height: 460px;
+  width: auto;
+  max-width: 80%;
+  margin-bottom: 10px;
+  object-fit: contain;
+}
+
+  /* ─── HP Bar ─── */
+  .hp-container {
+    width: 320px;
+    margin-bottom: 24px;
+  }
+
+  .hp-label {
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hp-bar-bg {
+    width: 100%;
+    height: 18px;
+    background: #333;
+    border: 2px solid #666;
+    position: relative;
+  }
+
+  .hp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0f0, #0c0);
+    transition: width 0.3s;
+  }
+
+  .hp-bar-fill.low {
+    background: linear-gradient(90deg, #f00, #c00);
+  }
+
+  .hp-bar-fill.mid {
+    background: linear-gradient(90deg, #ff0, #cc0);
+  }
+
+  .hp-text {
+    color: #fff;
+    font-size: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: 1px;
+  }
+
+  /* ─── Menu de ações ─── */
+  .action-menu {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 600px;
+  }
+
+  .action-btn {
+    background: rgba(0, 0, 0, 0.92);
+    border: 3px solid #555;
+    padding: 14px 22px;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    min-width: 120px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .action-btn:hover {
+    color: #ffff00;
+    border-color: #ffff00;
+  }
+
+  /* Sub-menu de item */
+  .item-menu {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .item-btn {
+    background: rgba(0, 0, 0, 0.92);
+    border: 3px solid #555;
+    padding: 14px 22px;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .item-btn:hover {
+    color: #ffff00;
+    border-color: #ffff00;
+  }
+
+  .item-btn.back {
+    border-color: #833;
+  }
+
+  .item-btn.back:hover {
+    color: #f66;
+    border-color: #f66;
+  }
+
+  /* ═══════════════════════════════════════════════
+    ESQUIVA - "Transformação Cruel"
+    ═══════════════════════════════════════════════ */
+
+  .dodge-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  .dodge-box {
+    position: relative;
+    width: 400px;
+    height: 300px;
+    border: 3px solid #888;
+    background: rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+  }
+
+  .dodge-box.shake {
+    animation: dodgeShake 0.4s ease-in-out;
+  }
+
+  @keyframes dodgeShake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-6px, 4px); }
+    20% { transform: translate(5px, -5px); }
+    30% { transform: translate(-4px, 2px); }
+    40% { transform: translate(4px, -3px); }
+    50% { transform: translate(-3px, 4px); }
+    60% { transform: translate(3px, -2px); }
+    70% { transform: translate(-2px, 3px); }
+    80% { transform: translate(2px, -1px); }
+    90% { transform: translate(-1px, 1px); }
+  }
+
+  .dodge-heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+    color: #f44;
+    text-shadow: 0 0 6px #f00;
+    transform: translate(-50%, -50%);
+  }
+
+  .dodge-heart.blink {
+    animation: heartBlink 2s steps(8) forwards;
+  }
+
+  @keyframes heartBlink {
+    0% { opacity: 1; }
+    12.5% { opacity: 0; }
+    25% { opacity: 1; }
+    37.5% { opacity: 0; }
+    50% { opacity: 1; }
+    62.5% { opacity: 0; }
+    75% { opacity: 1; }
+    87.5% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  .obstacle-bar {
+    position: absolute;
+    z-index: 5;
+    border-radius: 4px;
+  }
+
+  .obstacle-bar.-face {
+    background: rgba(180, 80, 80, 0.8);
+  }
+
+  .obstacle-bar.-arm {
+    background: rgba(120, 60, 160, 0.8);
+  }
+
+  .dodge-timer {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 1px;
+    z-index: 20;
+  }
+
+  /* ═══════════════════════════════════════════════
+    TELAS DE RESULTADO
+    ═══════════════════════════════════════════════ */
+
+  .result-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+  }
+
+  .result-text {
+    color: #fff;
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    margin-bottom: 16px;
+    text-align: center;
+    line-height: 2;
+  }
+
+  .result-btn {
+    background: rgba(0, 0, 0, 0.92);
+    border: 3px solid #555;
+    padding: 14px 28px;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .result-btn:hover {
+    color: #ffff00;
+    border-color: #ffff00;
+  }
+
+  .cta-text {
+    color: #aaa;
+    font-size: 10px;
+    margin-top: 64px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .cta-btn {
+    margin-top: 16px;
+    font-size: 10px;
+    padding: 10px 20px;
+    background: #e0e0e0;
+    color: #000;
+    border: 3px solid #fff;
+  }
+
+  .cta-btn:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+  }
+
+  /* ─── Enraged indicator ─── */
+  .enraged-glow {
+    box-shadow: 0 0 20px #f00, 0 0 40px #800;
+  }
+
+  /* ─── Hit flash ─── */
+  .hit-flash {
+    filter: brightness(2.5) saturate(0);
+    transition: filter 0s;
+  }
+
+  /* ─── Ending screen (fade to black + "Continua...") ─── */
+  .ending-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    animation: fadeIn 1.5s ease-in forwards;
+  }
+
+  .ending-text {
+    color: #fff;
+    font-size: 20px;
+    letter-spacing: 4px;
+    text-align: center;
+    animation: fadeIn 1s ease-in forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .tutorial-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+  }
+
+  .tutorial-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .countdown-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .countdown-number {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 160px;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+    animation: countPop 1s ease-out forwards;
+  }
+
+  @keyframes countPop {
+    0% { transform: scale(0); opacity: 0; }
+    25% { transform: scale(1.5); opacity: 1; }
+    75% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.5); opacity: 0; }
+  }
